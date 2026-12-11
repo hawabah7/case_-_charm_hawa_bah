@@ -496,13 +496,20 @@ h3 { font-size: clamp(var(--fs-base), 2vw, var(--fs-lg)); }
 .product-card.hidden { display: none; }
 
 .product-image {
+  position: relative;
+  overflow: hidden;
+  height: 220px;
   background: linear-gradient(135deg, var(--clr-light) 0%, var(--clr-accent) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.5rem;
-  padding: var(--space-8);
-  min-height: 140px;
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.product-card:hover .product-image img {
+  transform: scale(1.07);
 }
 .product-info {
   padding: var(--space-4) var(--space-6) var(--space-6);
